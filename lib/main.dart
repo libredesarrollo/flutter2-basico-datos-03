@@ -1,4 +1,4 @@
-import 'package:datos_03/helpers/user_preference.dart';
+import 'package:datosbasicos03/helpers/user_preference.dart';
 import 'package:flutter/material.dart';
 
 void main() async {
@@ -43,10 +43,9 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(
-          title: Text("App para guardar datos 03"),
-        ),
+        appBar: AppBar(title: Text("App para guardar datos 03")),
         body: Container(
+          padding: EdgeInsets.all(8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -56,7 +55,9 @@ class _MyAppState extends State<MyApp> {
                   userPreference.name = value;
                 },
                 decoration: InputDecoration(
-                    contentPadding: EdgeInsets.all(4), hintText: "Nombre"),
+                  contentPadding: EdgeInsets.all(4),
+                  hintText: "Nombre",
+                ),
               ),
               TextField(
                 controller: surnameController,
@@ -64,7 +65,9 @@ class _MyAppState extends State<MyApp> {
                   userPreference.surname = value;
                 },
                 decoration: InputDecoration(
-                    contentPadding: EdgeInsets.all(4), hintText: "Apellido"),
+                  contentPadding: EdgeInsets.all(4),
+                  hintText: "Apellido",
+                ),
               ),
               TextField(
                 controller: ageController,
@@ -74,45 +77,43 @@ class _MyAppState extends State<MyApp> {
                   } catch (e) {}
                 },
                 decoration: InputDecoration(
-                    contentPadding: EdgeInsets.all(4), hintText: "Edad"),
+                  contentPadding: EdgeInsets.all(4),
+                  hintText: "Edad",
+                ),
               ),
               DropdownButton(
-                  value: userPreference.married,
-                  isExpanded: true,
-                  items: [
-                    DropdownMenuItem(
-                      child: Text('Casado'),
-                      value: true,
-                    ),
-                    DropdownMenuItem(
-                      child: Text('Soltero'),
-                      value: false,
-                    )
-                  ],
-                  onChanged: (bool? value) {
-                    setState(() {
-                      userPreference.married = value!;
-                    });
-                  }),
+                value: userPreference.married,
+                isExpanded: true,
+                items: [
+                  DropdownMenuItem(child: Text('Casado'), value: true),
+                  DropdownMenuItem(child: Text('Soltero'), value: false),
+                ],
+                onChanged: (bool? value) {
+                  setState(() {
+                    userPreference.married = value!;
+                  });
+                },
+              ),
               musicCheckbox(),
               Spacer(),
-              FlatButton(
-                  textColor: Colors.white,
-                  color: Colors.red,
-                  //onPressed: userPreference.clean,
-                  onPressed: () {
-                    setState(() {
-                      nameController.text = "";
-                      surnameController.text = "";
-                      ageController.text = "0";
-                      myMusic = [];
-                      userPreference.clean();
-                    });
-                  },
-                  child: Text("Limpiar"))
+              TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.white, // Replaces 'textColor'
+                  backgroundColor: Colors.red, // Replaces 'color'
+                ),
+                onPressed: () {
+                  setState(() {
+                    nameController.text = "";
+                    surnameController.text = "";
+                    ageController.text = "0";
+                    myMusic = [];
+                    userPreference.clean();
+                  });
+                },
+                child: Text("Limpiar"),
+              ),
             ],
           ),
-          padding: EdgeInsets.all(8),
         ),
       ),
     );
@@ -125,22 +126,23 @@ class _MyAppState extends State<MyApp> {
       children: music
           .map(
             (m) => CheckboxListTile(
-                title: Text(m),
-                secondary: Icon(Icons.music_note),
-                activeColor: Colors.redAccent,
-                //checkColor: Colors.orange,
-                value: myMusic.indexOf(m) >= 0,
-                onChanged: (_) {
-                  if (myMusic.indexOf(m) < 0) {
-                    myMusic.add(m);
-                  } else {
-                    myMusic.remove(m);
-                  }
+              title: Text(m),
+              secondary: Icon(Icons.music_note),
+              activeColor: Colors.redAccent,
+              //checkColor: Colors.orange,
+              value: myMusic.indexOf(m) >= 0,
+              onChanged: (_) {
+                if (myMusic.indexOf(m) < 0) {
+                  myMusic.add(m);
+                } else {
+                  myMusic.remove(m);
+                }
 
-                  userPreference.favoriteMusic = myMusic;
+                userPreference.favoriteMusic = myMusic;
 
-                  setState(() {});
-                }),
+                setState(() {});
+              },
+            ),
           )
           .toList(),
     );
